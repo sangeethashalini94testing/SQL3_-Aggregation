@@ -1,0 +1,36 @@
+1) Aggregation Assignment
+  Create a table shopping and insert values for different products.
+  Print the products with highest and lowest price using aggregate functions:
+
+create database AMS;
+use AMS;
+
+Create table Shopping (
+ Product_Id Int  auto_increment primary key,
+ Product_Name varchar(50),
+ Price float
+ ) ;
+ Insert into Shopping (Product_id, Product_name, Price) Values
+(1, 'Shampoo', 250.00),
+(2, 'Toothpaste', 80.00),
+(3, 'Rice Bag 5kg', 450.00),
+(4, 'Mobile Phone', 12000.00),
+(5, 'Notebook', 40.00),
+(6, 'Headphones', 1500.00),
+(7, 'Cooking Oil 1L', 180.00);
+
+select * from Shopping;
+
+SELECT MAX(Price) AS Highest_Price, MIN(Price) AS Lowest_Price
+FROM Shopping;
+
+SELECT Product_name, Price, 'Highest' AS Price_Category
+FROM Shopping
+WHERE Price = (SELECT MAX(Price) FROM Shopping)
+
+union
+
+SELECT Product_name, Price, 'Lowest' AS Price_Category
+FROM Shopping
+WHERE Price = (SELECT MIN(Price) FROM Shopping);
+ 
